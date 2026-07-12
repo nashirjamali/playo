@@ -1,0 +1,55 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: playo-web:latest
+    container_name: playo-web
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://api:4000
+      - NEXT_PUBLIC_SITE_URL=https://${DOMAIN}
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=playo
+      - traefik.http.routers.playo-web.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.playo-web.entrypoints=websecure
+      - traefik.http.routers.playo-web.tls=true
+      - traefik.http.routers.playo-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.playo-web.service=playo-web
+      - traefik.http.routers.playo-web-http.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.playo-web-http.entrypoints=web
+      - traefik.http.routers.playo-web-http.middlewares=playo-web-redirect
+      - traefik.http.routers.playo-web-http.service=playo-web
+      - traefik.http.middlewares.playo-web-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.playo-web-redirect.redirectscheme.permanent=true
+      - traefik.http.services.playo-web.loadbalancer.server.port=3000
+    networks:
+      - playo
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: playo-api:latest
+    container_name: playo-api
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - CORS_ORIGIN=https://${DOMAIN}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+    # Not routed by Traefik — only reachable by the web service over the
+    # internal docker network (all API calls currently happen server-side).
+    labels:
+      - traefik.enable=false
+    networks:
+      - playo
+
+networks:
+  playo:
+    external: true

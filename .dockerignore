@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/dist
+**/.nx
+.git
+.github
+docs
+supabase/.branches
+supabase/.temp
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+npm-debug.log*
+.DS_Store

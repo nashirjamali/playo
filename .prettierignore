@@ -1,7 +1,6 @@
 dist/
 node_modules/
 .next/
-.turbo/
+.nx/
 coverage/
-pnpm-lock.yaml
-.pnpm-store/
+package-lock.json

@@ -1,0 +1,5 @@
+<svg width="200" height="48" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="48" height="48" rx="12" fill="#fafafa"/>
+<circle cx="24" cy="24" r="12.5" stroke="#F2A93C" stroke-width="4.5"/>
+<text x="60" y="33" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5" fill="#fafafa">Play<tspan fill="#F2A93C">O</tspan></text>
+</svg>
